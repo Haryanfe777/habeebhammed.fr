@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habeeb Olawale Hammed | ML and GenAI Engineer</title>
+<meta name="description" content="Habeeb Olawale Hammed, ML and GenAI Engineer and Data Scientist in Nice, France. He builds LLM and ML systems, and measures whether they are right.">
+<link rel="canonical" href="https://habeebhammed.fr/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://habeebhammed.fr/">
+<meta property="og:title" content="Habeeb Olawale Hammed | ML and GenAI Engineer">
+<meta property="og:description" content="ML and GenAI Engineer and Data Scientist. I build LLM and ML systems, and measure whether they are right.">
+<meta property="og:image" content="https://habeebhammed.fr/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f2d44">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top">H. Hammed</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <p class="eyebrow">Nice, France &middot; Authorised to work in France &middot; Available now</p>
+      <h1>Habeeb Olawale Hammed</h1>
+      <p class="title">ML and GenAI Engineer &middot; Data Scientist</p>
+      <p class="positioning">I build LLM and ML systems, and measure whether they are right.</p>
+      <div class="actions">
+        <a class="btn primary" href="Habeeb_Hammed_CV_EN.pdf" download>Download CV (EN)</a>
+        <a class="btn primary" href="Habeeb_Hammed_CV_FR.pdf" download>Télécharger le CV (FR)</a>
+        <a class="btn" href="mailto:hammedhabeeb13137954@gmail.com">Email</a>
+        <a class="btn" href="https://www.linkedin.com/in/habeeb-olawale-hammed-a5156b153/">LinkedIn</a>
+        <a class="btn" href="https://github.com/Haryanfe777">GitHub</a>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><strong>85% / 90%</strong><span>retrieval precision and recall on clinical queries, RAG system at Inria</span></div>
+        <div class="metric"><strong>+118%</strong><span>per-class precision on a production action recognition model, Body.Scratch</span></div>
+        <div class="metric"><strong>60%</strong><span>less teacher analytics workload with an LLM assistant, Body.Scratch</span></div>
+      </div>
+
+      <p class="about">6 years of professional experience in statistics, data analysis and applied machine learning, including 3 years designing and shipping AI/ML systems. I work end to end, from data and models to evaluation, FastAPI services and React front ends, and I report what a system does on held-out data, including when a component adds nothing.</p>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>Selected Work</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>invoice-recon-agent</h3>
+          <p class="problem">Accounts-payable teams reconcile supplier invoices against the bank ledger by hand, and mistakes cost money.</p>
+          <p class="approach">A two-tool agent that checks invoices against the ledger with deterministic evidence checks, refuses when the evidence does not support an answer, and traces every request.</p>
+          <p class="result"><strong>89.8%</strong> correct on a 49-question held-out set vs a 79.6% baseline, 2.9 s median latency, about $0.63 per 1,000 requests, with a load test.</p>
+          <p class="stack">Python &middot; LangGraph &middot; Mistral &middot; FastAPI</p>
+          <p class="links"><a href="https://github.com/Haryanfe777/invoice-recon-agent">View on GitHub</a></p>
+        </article>
+        <article class="card">
+          <h3>FinSightAI</h3>
+          <p class="problem">Analysts need answers from SEC filings they can verify, not plausible summaries.</p>
+          <p class="approach">Multi-source RAG over SEC filings with cited answers, evaluated offline before any claim about quality.</p>
+          <p class="result">On 127 FinanceBench analyst questions, the retriever surfaces the answer page in its top 6 for <strong>50.4%</strong> of them, and the evaluation showed the cross-encoder reranker added no measurable gain. The evaluation reproduces from the repo with no API key.</p>
+          <p class="stack">Python &middot; FastAPI &middot; FAISS &middot; Hugging Face cross-encoder &middot; DeepSeek / Gemini &middot; GitHub Actions CI</p>
+          <p class="links"><a href="https://github.com/Haryanfe777/FinsightAI">View on GitHub</a></p>
+        </article>
+        <article class="card">
+          <h3>PromptOpt</h3>
+          <p class="problem">HR teams need an assistant they can trust, with answers they can trace back to a source.</p>
+          <p class="approach">RAG assistant with prompt versioning, source traceability, LLM-as-a-judge evaluation, guardrails and role-based access. A load test found the server blocking on every LLM call and a database-pool deadlock; both fixed.</p>
+          <p class="result"><strong>24x</strong> service throughput at 20 users (1.2 to 29 req/s, mocked 500 ms model), median latency flat at 0.62 s.</p>
+          <p class="stack">Python &middot; FastAPI &middot; React</p>
+          <p class="links"><a href="https://github.com/Haryanfe777/PromptOpt">View on GitHub</a></p>
+        </article>
+        <article class="card">
+          <h3>Malicious URL Detector</h3>
+          <p class="problem">Malicious links reach users every day, and a detector has to catch them before the click, not after.</p>
+          <p class="approach">Hybrid LSTM + GRU model for four-class detection over URL structure, tuned and evaluated on a held-out validation set.</p>
+          <p class="result"><strong>0.90</strong> validation F1 across four classes.</p>
+          <p class="stack">Python &middot; deep learning</p>
+          <p class="links"><a href="https://github.com/Haryanfe777/Malicious_url_classifier">View on GitHub</a></p>
+        </article>
+      </div>
+      <p class="more">More on GitHub: <a href="https://github.com/Haryanfe777/multilingual-docqabot">Multilingual Document Q&amp;A</a> &middot; <a href="https://github.com/Haryanfe777/PetAdoptionSpeed-Classification">Pet Adoption Speed Classification</a> (0.41 QWK) &middot; <a href="https://github.com/Haryanfe777/causal-inference-aipw-ipw">Causal Inference with AIPW and IPW</a> &middot; <a href="https://github.com/Haryanfe777/LearnPulse-AI-Assistant">LearnPulse AI Assistant</a></p>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <div class="roles">
+        <article class="role">
+          <div class="role-head"><h3>Expert Data Scientist, Ethos</h3><p class="meta">Independent Contractor &middot; Oct 2026 - now</p></div>
+          <ul>
+            <li>Data science expertise for a leading AI lab.</li>
+          </ul>
+        </article>
+        <article class="role">
+          <div class="role-head"><h3>Data Scientist, AI Evaluation</h3><p class="meta">Independent Contractor &middot; Mercor, Outlier AI / DataAnnotation &middot; Remote &middot; Dec 2025 - now</p></div>
+          <ul>
+            <li>Expert evaluation of AI model outputs in data science, code and reasoning: flagging data leakage, invalid metrics and unsupported conclusions.</li>
+            <li>Structured evaluation of AI-generated documents, spreadsheets and slide decks, and French-language end-to-end model comparisons.</li>
+          </ul>
+        </article>
+        <article class="role">
+          <div class="role-head"><h3>Machine Learning Engineer, Body.Scratch</h3><p class="meta">Eindhoven, Netherlands &middot; May 2025 - Oct 2025</p></div>
+          <ul>
+            <li>+118% per-class precision and +22% recall across 17 categories after migrating production action recognition to Transformers on 3D pose; 35% less training and preprocessing time.</li>
+            <li>60% less teacher analytics workload with an LLM assistant turning validated gameplay metrics into student and class summaries, with human review.</li>
+          </ul>
+        </article>
+        <article class="role">
+          <div class="role-head"><h3>NLP Research Intern, Inria</h3><p class="meta">Sophia Antipolis, France &middot; May 2024 - Sep 2024</p></div>
+          <ul>
+            <li>RAG system over clinical records (FAISS, dense embeddings) with 85% retrieval precision and 90% recall on an annotated clinical query set.</li>
+            <li>40% better field-level extraction from oncology reports with an LLM pipeline, and a 30% retrieval lift on multi-page records.</li>
+          </ul>
+        </article>
+        <article class="role">
+          <div class="role-head"><h3>Data Scientist Apprentice, ACRI-ST</h3><p class="meta">Sophia Antipolis, France &middot; Dec 2023 - Apr 2024</p></div>
+          <ul>
+            <li>25% held-out accuracy gain over baseline on 100,000+ satellite images with transfer learning (CNNs).</li>
+            <li>35% less end-to-end processing time by optimising data loading and batch inference.</li>
+          </ul>
+        </article>
+        <article class="role">
+          <div class="role-head"><h3>Statistician, Abia State Bureau of Statistics</h3><p class="meta">Umuahia, Nigeria &middot; Apr 2021 - May 2023</p></div>
+          <ul>
+            <li>500,000+ records cleaned and structured, with 95% of bad records corrected before publication.</li>
+            <li>25% faster turnaround and 40% less reporting effort for government statistics.</li>
+          </ul>
+        </article>
+        <article class="role">
+          <div class="role-head"><h3>Data Analyst, University Health Clinic Jaja, University of Ibadan</h3><p class="meta">Ibadan, Nigeria &middot; Jun 2019 - Feb 2021</p></div>
+          <ul>
+            <li>Analysis and dashboards over 20,000+ patient records for clinical operations, with 50% less data preparation time.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <div class="skill-groups">
+        <div class="skill-group">
+          <h3>Generative AI and LLMs</h3>
+          <p>RAG, embeddings, FAISS, rerankers, retrieval evaluation, LLM-as-judge, guardrails, LangChain, Hugging Face</p>
+        </div>
+        <div class="skill-group">
+          <h3>Machine Learning</h3>
+          <p>PyTorch, TensorFlow/Keras, scikit-learn, Transformers, NLP, computer vision, causal inference</p>
+        </div>
+        <div class="skill-group">
+          <h3>Engineering and MLOps</h3>
+          <p>Python, SQL, FastAPI, REST APIs, PostgreSQL, Docker, Git, CI/CD, MLflow, GCP Vertex AI, React</p>
+        </div>
+        <div class="skill-group">
+          <h3>Statistics and BI</h3>
+          <p>Statistical testing, regression, Power BI</p>
+        </div>
+      </div>
+      <p class="tools-note">AI tools: Cursor and Claude Code, daily.</p>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <h2>Education</h2>
+      <div class="edu-grid">
+        <div class="edu">
+          <h3>MSc Data Science and AI, Université Côte d'Azur</h3>
+          <p class="meta">France &middot; Sep 2023 - Sep 2025 &middot; Mention Bien (14/20)</p>
+          <p>ML and deep learning, NLP, computer vision, MLOps, causal inference.</p>
+        </div>
+        <div class="edu">
+          <h3>BSc Statistics, University of Ibadan</h3>
+          <p class="meta">Nigeria &middot; 2016 - 2020</p>
+        </div>
+        <div class="edu">
+          <h3>Certifications</h3>
+          <p>Deep Learning Specialization (DeepLearning.AI), Machine Learning Specialization (Stanford Online), Agentic AI Development (DeepLearning.AI)</p>
+        </div>
+        <div class="edu">
+          <h3>Languages</h3>
+          <p>English: native. French: professional working proficiency.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="lead">Open to full-time roles in ML, GenAI and data science, anywhere in France.</p>
+      <p class="contact-mail"><a href="mailto:hammedhabeeb13137954@gmail.com">hammedhabeeb13137954@gmail.com</a></p>
+      <p><a href="https://www.linkedin.com/in/habeeb-olawale-hammed-a5156b153/">LinkedIn</a> &middot; <a href="https://github.com/Haryanfe777">GitHub</a> &middot; <a href="https://medium.com/@hammedhabeeb13137954">Medium</a></p>
+      <p class="location">Based in Nice, France</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 Habeeb Olawale Hammed</p>
+</footer>
+</body>
+</html>
