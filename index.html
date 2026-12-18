@@ -66,7 +66,7 @@
           <p class="approach">A two-tool agent that checks invoices against the ledger with deterministic evidence checks, refuses when the evidence does not support an answer, and traces every request.</p>
           <p class="result"><strong>89.8%</strong> correct on a 49-question held-out set vs a 79.6% baseline, 2.9 s median latency, about $0.63 per 1,000 requests, with a load test.</p>
           <p class="stack">Python &middot; LangGraph &middot; Mistral &middot; FastAPI</p>
-          <p class="links"><a href="https://github.com/Haryanfe777/invoice-recon-agent">View on GitHub</a></p>
+          <p class="links"><a href="case-invoice-recon-agent.html">Read the case study</a><a href="https://github.com/Haryanfe777/invoice-recon-agent">View on GitHub</a></p>
         </article>
         <article class="card">
           <h3>FinSightAI</h3>
@@ -74,7 +74,7 @@
           <p class="approach">Multi-source RAG over SEC filings with cited answers, evaluated offline before any claim about quality.</p>
           <p class="result">On 127 FinanceBench analyst questions, the retriever surfaces the answer page in its top 6 for <strong>50.4%</strong> of them, and the evaluation showed the cross-encoder reranker added no measurable gain. The evaluation reproduces from the repo with no API key.</p>
           <p class="stack">Python &middot; FastAPI &middot; FAISS &middot; Hugging Face cross-encoder &middot; DeepSeek / Gemini &middot; GitHub Actions CI</p>
-          <p class="links"><a href="https://github.com/Haryanfe777/FinsightAI">View on GitHub</a></p>
+          <p class="links"><a href="case-finsightai.html">Read the case study</a><a href="https://github.com/Haryanfe777/FinsightAI">View on GitHub</a></p>
         </article>
         <article class="card">
           <h3>PromptOpt</h3>
@@ -93,7 +93,14 @@
           <p class="links"><a href="https://github.com/Haryanfe777/Malicious_url_classifier">View on GitHub</a></p>
         </article>
       </div>
-      <p class="more">More on GitHub: <a href="https://github.com/Haryanfe777/multilingual-docqabot">Multilingual Document Q&amp;A</a> &middot; <a href="https://github.com/Haryanfe777/PetAdoptionSpeed-Classification">Pet Adoption Speed Classification</a> (0.41 QWK) &middot; <a href="https://github.com/Haryanfe777/causal-inference-aipw-ipw">Causal Inference with AIPW and IPW</a> &middot; <a href="https://github.com/Haryanfe777/LearnPulse-AI-Assistant">LearnPulse AI Assistant</a></p>
+      <div class="archive">
+        <h3 class="archive-title">More projects</h3>
+        <ul class="archive-list">
+          <li><a href="https://github.com/Haryanfe777/PetAdoptionSpeed-Classification">Pet Adoption Speed</a><span>Multimodal adoption-speed prediction from tabular data, text and images; <strong>0.41 QWK</strong> for the best ML models.</span></li>
+          <li><a href="https://github.com/Haryanfe777/causal-inference-aipw-ipw">Causal inference: IPW vs AIPW</a><span>Treatment-effect estimation on synthetic observational healthcare data (5,000 units), with robustness checks; DoWhy, EconML, CausalML.</span></li>
+          <li><a href="https://github.com/Haryanfe777/multilingual-docqabot">Multilingual Document Q&amp;A</a><span>Question answering over PDF, DOCX and TXT uploads in several languages, with retrieval, an LLM and a translation layer.</span></li>
+        </ul>
+      </div>
     </div>
   </section>
 

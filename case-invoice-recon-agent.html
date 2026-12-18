@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>invoice-recon-agent case study | Habeeb Olawale Hammed</title>
+<meta name="description" content="invoice-recon-agent: a two-tool LLM agent for invoice reconciliation, 89.8% correct on a 49-question held-out set vs a 79.6% baseline. Case study by Habeeb Olawale Hammed.">
+<link rel="canonical" href="https://habeebhammed.fr/case-invoice-recon-agent.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://habeebhammed.fr/case-invoice-recon-agent.html">
+<meta property="og:title" content="invoice-recon-agent case study | Habeeb Olawale Hammed">
+<meta property="og:description" content="A two-tool LLM agent that checks invoices against the ledger, refuses when the evidence is missing, and is measured on held-out questions and under load.">
+<meta property="og:image" content="https://habeebhammed.fr/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f2d44">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html">H. Hammed</a>
+    <nav aria-label="Sections">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#education">Education</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="case">
+  <section class="hero">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html#work">Selected Work</a> / invoice-recon-agent</p>
+      <h1>invoice-recon-agent</h1>
+      <p class="lede">A two-tool LLM agent that checks supplier invoices against the bank ledger, refuses when the evidence does not support an answer, and is measured on held-out questions and under load.</p>
+      <p class="case-meta">Python &middot; LangGraph &middot; Mistral (mistral-small-latest) &middot; FastAPI &middot; GitHub Actions CI</p>
+      <div class="metrics">
+        <div class="metric"><strong>89.8%</strong><span>correct on a 49-question held-out set, vs 79.6% for the baseline</span></div>
+        <div class="metric"><strong>2.9 s</strong><span>median latency, about $0.63 per 1,000 requests</span></div>
+        <div class="metric"><strong>0%</strong><span>rate-limit errors at 20 users with a shared limiter, down from 100% at 10 users without it</span></div>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/Haryanfe777/invoice-recon-agent">View on GitHub</a>
+        <a class="btn" href="index.html#work">Back to all work</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap case-body">
+      <h2>Problem</h2>
+      <p>Accounts-payable teams reconcile supplier invoices against the bank ledger by hand. It is slow, and a wrong match costs money. An LLM can read the question, but on its own it will also answer confidently when the data does not back it up. In finance, a wrong answer is worse than no answer.</p>
+
+      <h2>Approach</h2>
+      <ul>
+        <li><strong>Two tools, not free text.</strong> The agent (LangGraph, Mistral) answers by calling two tools over the invoice and ledger data instead of guessing from the prompt.</li>
+        <li><strong>Deterministic evidence checks.</strong> A verifier checks the answer against what the tools returned. When the evidence does not support an answer, the agent refuses instead of improvising.</li>
+        <li><strong>Every request traced.</strong> Each run logs its steps and tool calls, so a wrong answer can be traced to the step that caused it. A sample trace is committed in the repo.</li>
+        <li><strong>Built to be run by others.</strong> FastAPI service, tests and CI in GitHub Actions.</li>
+      </ul>
+
+      <h2>Evaluation</h2>
+      <p>I measured three separate things, because each one fails differently.</p>
+      <ul>
+        <li><strong>Correctness:</strong> a 49-question held-out set, scored against a baseline, with real calls to mistral-small-latest.</li>
+        <li><strong>Behaviour under real API limits:</strong> a load test against the real Mistral API, with and without a shared rate limiter.</li>
+        <li><strong>Service overhead:</strong> a load test with the model mocked, to measure what the service itself can carry. These figures describe the service only, not end-to-end LLM performance.</li>
+      </ul>
+
+      <h2>Result</h2>
+      <table class="data">
+        <thead><tr><th>Measure</th><th class="num">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Correct on 49 held-out questions, agent</td><td class="num"><strong>89.8%</strong></td></tr>
+          <tr><td>Correct on 49 held-out questions, baseline</td><td class="num">79.6%</td></tr>
+          <tr><td>Median latency</td><td class="num">2.9 s</td></tr>
+          <tr><td>Cost</td><td class="num">about $0.63 per 1,000 requests</td></tr>
+          <tr><td>Rate-limit errors, real API, 10 users, no limiter</td><td class="num">100%</td></tr>
+          <tr><td>Rate-limit errors, real API, 20 users, shared limiter</td><td class="num">0%</td></tr>
+        </tbody>
+      </table>
+      <table class="data">
+        <thead><tr><th>Service throughput, model mocked (Linux, 2 vCPU)</th><th class="num">req/s</th></tr></thead>
+        <tbody>
+          <tr><td>1 user</td><td class="num">16.1</td></tr>
+          <tr><td>5 users</td><td class="num">82.1</td></tr>
+          <tr><td>10 users</td><td class="num">139.9</td></tr>
+          <tr><td>20 users</td><td class="num">163.7</td></tr>
+        </tbody>
+      </table>
+      <p>The agent beats the baseline by about 10 points on held-out questions, at a latency and cost that fit an interactive tool. The load test against the real API found the failure that matters in production: without a limiter, every request failed on rate limits at 10 users. A shared rate limiter brought errors to zero at 20 users. With the model mocked, the service itself scales with users and returned no errors, so the model API, not the service, is the bottleneck.</p>
+
+      <h2>What I would do next</h2>
+      <ol>
+        <li><strong>A larger test set.</strong> 49 questions is enough to see a 10-point gap, not to trust small differences. I would grow the set and report confidence intervals, as I did for FinSightAI.</li>
+        <li><strong>Error analysis by question type.</strong> Sort the remaining errors into wrong tool call, wrong match and wrongful refusal, and fix the largest group first.</li>
+        <li><strong>Measure refusals directly.</strong> Track how often the agent refuses when it should answer, and answers when it should refuse, since both cost a finance team time.</li>
+        <li><strong>A pilot on real, anonymised data</strong> before any claim about production use.</li>
+      </ol>
+
+      <p class="case-end"><a href="https://github.com/Haryanfe777/invoice-recon-agent">Code, traces, evaluation and load-test results on GitHub</a> &middot; <a href="case-finsightai.html">Next case study: FinSightAI</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 Habeeb Olawale Hammed</p>
+</footer>
+</body>
+</html>

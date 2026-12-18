@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinSightAI case study | Habeeb Olawale Hammed</title>
+<meta name="description" content="FinSightAI: multi-source RAG over SEC filings, evaluated offline on 127 FinanceBench analyst questions. Case study by Habeeb Olawale Hammed.">
+<link rel="canonical" href="https://habeebhammed.fr/case-finsightai.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://habeebhammed.fr/case-finsightai.html">
+<meta property="og:title" content="FinSightAI case study | Habeeb Olawale Hammed">
+<meta property="og:description" content="Multi-source RAG over SEC filings, evaluated offline before any claim about quality.">
+<meta property="og:image" content="https://habeebhammed.fr/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f2d44">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html">H. Hammed</a>
+    <nav aria-label="Sections">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#education">Education</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="case">
+  <section class="hero">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html#work">Selected Work</a> / FinSightAI</p>
+      <h1>FinSightAI</h1>
+      <p class="lede">Multi-source RAG over SEC filings with cited answers, evaluated offline before any claim about quality.</p>
+      <p class="case-meta">Python &middot; FastAPI &middot; FAISS &middot; Hugging Face cross-encoder &middot; DeepSeek / Gemini &middot; GitHub Actions CI</p>
+      <div class="metrics">
+        <div class="metric"><strong>50.4%</strong><span>of 127 FinanceBench questions: answer page in the retriever's top 6</span></div>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/Haryanfe777/FinsightAI">View on GitHub</a>
+        <a class="btn" href="index.html#work">Back to all work</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap case-body">
+      <h2>Problem</h2>
+      <p>An equity analyst reading a 10-K wants a number and the page it came from. A system that returns a fluent summary without the source creates more checking work, not less. The question that decides whether such a tool is useful is simple: when you ask it something, does it find the page that holds the answer?</p>
+
+      <h2>Approach</h2>
+      <ul>
+        <li><strong>Ingestion.</strong> 10-K and 10-Q filings are fetched from SEC data, and the Business, Risk Factors, MD&amp;A, Market Risk and Financial Statements sections are extracted, chunked and indexed in FAISS.</li>
+        <li><strong>Retrieval.</strong> The top chunks go to an optional Hugging Face cross-encoder reranker before the answer step.</li>
+        <li><strong>Answering.</strong> Numeric and narrative questions are routed to different LLM providers (DeepSeek, Gemini). If a provider fails at call time, the app retries once with the other provider instead of returning an empty answer. Every answer cites its sources.</li>
+        <li><strong>Engineering.</strong> Lint and tests run in GitHub Actions on every commit, with a coverage gate enforced in CI.</li>
+      </ul>
+
+      <h2>Evaluation</h2>
+      <p>I measured retrieval first, because an answer cannot be better than the context it is given. The setup:</p>
+      <ul>
+        <li><strong>Data:</strong> the open-source FinanceBench subset, 127 analyst questions over 72 10-K and 10-Q filings.</li>
+        <li><strong>System:</strong> the retriever as shipped, top 6 chunks.</li>
+        <li><strong>Hit:</strong> a retrieved chunk overlaps the gold evidence page by at least 100 characters.</li>
+        <li><strong>Uncertainty:</strong> 95% bootstrap confidence intervals.</li>
+        <li><strong>Reproducibility:</strong> the evaluation runs from the repo with no API key.</li>
+      </ul>
+      <p class="note">This is a retrieval measure: how often the page holding the answer reaches the model. It is not answer accuracy, and it should not be read as one.</p>
+
+      <h2>Result</h2>
+      <table class="data">
+        <thead><tr><th>Measure</th><th class="num">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Answer page in top 6 (Hit@6), all 127 questions</td><td class="num"><strong>50.4%</strong> (64/127)</td></tr>
+          <tr><td>95% bootstrap interval</td><td class="num">41.7 to 59.1%</td></tr>
+        </tbody>
+      </table>
+      <table class="data">
+        <thead><tr><th>Slice</th><th class="num">Hit@6</th></tr></thead>
+        <tbody>
+        </tbody>
+      </table>
+      <p>Two things stand out. First, the retriever finds the answer page about half the time, so retrieval, not the LLM, is the main limit on answer quality. Second, the cross-encoder reranker adds no measurable gain on this set: its effect is well inside the confidence interval. Without the evaluation, it would have stayed in the pipeline as an assumed improvement.</p>
+      <p>Running the app end to end on a real filing also surfaced bugs that unit tests had missed, all fixed in the repo: the SEC query matched the wrong filing types and indexed only one section, question routing matched substrings (so most questions were treated as numeric), and the grounding score was almost always 0 or 1 because raw reranker scores were averaged. The retrieval code measured above is unchanged by these fixes.</p>
+
+      <h2>What I would do next</h2>
+      <ol>
+        <li><strong>Measure answers, not just retrieval.</strong> The answer-level evaluation script is already in the repo and tested with a stubbed model; it needs a funded LLM key to run on the full set.</li>
+        <li><strong>Improve retrieval first.</strong> Chunking and section handling for narrative questions are the first things I would change and re-measure against the same held-out set.</li>
+        <li><strong>Keep the reranker only if it earns its place.</strong> Either find a configuration that clears the confidence interval or remove it and save the latency.</li>
+        <li><strong>Grow the test set.</strong> With 127 questions the interval is about 17 points wide; more questions would let smaller improvements show up as real.</li>
+      </ol>
+
+      <p class="case-end"><a href="https://github.com/Haryanfe777/FinsightAI">Code, evaluation scripts and results on GitHub</a> &middot; <a href="case-invoice-recon-agent.html">Next case study: invoice-recon-agent</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 Habeeb Olawale Hammed</p>
+</footer>
+</body>
+</html>
